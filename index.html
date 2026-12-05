@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umarov (@Umarofff0303) — Interactive Backend Terminal</title>
+  <meta name="description" content="Interactive backend engineer terminal, live GitHub telemetry, architecture explorer, and API playground for Umarov (Umarofff0303)." />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="traffic red"></span>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="brand-title">umarov@pdp-uz:~/interactive-shell</span>
+      </div>
+      <div class="topbar-right">
+        <span id="live-badge" class="status-pill">
+          <span class="pulse-dot"></span>
+          <span id="live-status-text">SYNCING GITHUB API…</span>
+        </span>
+        <div class="theme-switcher" role="group" aria-label="Theme selector">
+          <button type="button" class="theme-btn active" data-set-theme="cyber">Cyber</button>
+          <button type="button" class="theme-btn" data-set-theme="matrix">Matrix</button>
+          <button type="button" class="theme-btn" data-set-theme="amber">Amber</button>
+          <button type="button" class="theme-btn" data-set-theme="light">Light</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="terminal-pane" aria-label="Interactive Command Terminal">
+        <div class="quick-chips" aria-label="Quick commands">
+          <button type="button" class="chip" data-cmd="help">help</button>
+          <button type="button" class="chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="chip" data-cmd="projects">projects</button>
+          <button type="button" class="chip" data-cmd="inspect avto-poisk">inspect avto-poisk</button>
+          <button type="button" class="chip" data-cmd="arch avto-poisk">arch avto-poisk</button>
+          <button type="button" class="chip" data-cmd="stack">stack</button>
+          <button type="button" class="chip" data-cmd="curl /api/health">curl /api/health</button>
+          <button type="button" class="chip accent-chip" data-cmd="snake">play snake</button>
+          <button type="button" class="chip" data-cmd="clear">clear</button>
+        </div>
+
+        <div id="terminal-output" class="terminal-output" tabindex="0"></div>
+
+        <div id="snake-panel" class="snake-panel hidden" aria-label="Snake mini-game">
+          <div class="snake-header">
+            <span><strong>NODE SNAKE</strong> · Score: <span id="snake-score">0</span> · Best: <span id="snake-best">0</span></span>
+            <div class="snake-actions">
+              <button type="button" id="snake-restart" class="mini-btn">Restart</button>
+              <button type="button" id="snake-close" class="mini-btn">Exit [Esc]</button>
+            </div>
+          </div>
+          <canvas id="snake-canvas" width="360" height="240"></canvas>
+          <div class="snake-controls">
+            <button type="button" class="dpad-btn" data-dir="UP">↑</button>
+            <div class="dpad-row">
+              <button type="button" class="dpad-btn" data-dir="LEFT">←</button>
+              <button type="button" class="dpad-btn" data-dir="DOWN">↓</button>
+              <button type="button" class="dpad-btn" data-dir="RIGHT">→</button>
+            </div>
+            <span class="snake-hint">Arrow keys / WASD or D-Pad</span>
+          </div>
+        </div>
+
+        <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+          <label for="terminal-input" class="prompt-label">umarov@uz:~$&nbsp;</label>
+          <input
+            id="terminal-input"
+            type="text"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="Type a command (try 'help', 'projects', 'arch avto-poisk', 'snake') — Tab to autocomplete"
+          />
+        </form>
+      </section>
+
+      <aside class="hud-pane" aria-label="Telemetry and API Explorer">
+        <div class="hud-card">
+          <div class="hud-card-header">
+            <h2>LIVE TELEMETRY</h2>
+            <span class="muted-tag">@Umarofff0303</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span id="kpi-repos" class="kpi-val">10</span>
+              <span class="kpi-lbl">PUBLIC REPOS</span>
+            </div>
+            <div class="kpi-box">
+              <span id="kpi-followers" class="kpi-val">0</span>
+              <span class="kpi-lbl">FOLLOWERS</span>
+            </div>
+            <div class="kpi-box">
+              <span id="kpi-top-lang" class="kpi-val">TS</span>
+              <span class="kpi-lbl">TOP LANG</span>
+            </div>
+          </div>
+          <p class="hud-bio">Backend &amp; Full-Stack Engineer · PDP University, Uzbekistan · Node.js, TypeScript, PostgreSQL, Telegram Bots &amp; Flutter.</p>
+          <div class="hud-links">
+            <a href="https://github.com/Umarofff0303" target="_blank" rel="noopener" class="hud-link">GitHub Profile</a>
+            <a href="https://13.239.85.220.nip.io/" target="_blank" rel="noopener" class="hud-link">AvtoPoisk Live</a>
+            <a href="https://github.com/Umarofff0303/Umarofff0303/issues/new?template=guestbook.yml" target="_blank" rel="noopener" class="hud-link">Guestbook Ping</a>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-card-header">
+            <h2>API PLAYGROUND</h2>
+            <span id="api-latency" class="muted-tag">ready</span>
+          </div>
+          <div class="api-bar">
+            <select id="api-endpoint" aria-label="Select API endpoint">
+              <option value="/api/profile">GET /api/profile</option>
+              <option value="/api/projects">GET /api/projects</option>
+              <option value="/api/stack">GET /api/stack</option>
+              <option value="/api/health">GET /api/health</option>
+              <option value="/github/live">GET api.github.com/users/Umarofff0303</option>
+            </select>
+            <button type="button" id="api-run-btn" class="run-btn">Send</button>
+          </div>
+          <pre id="api-response" class="api-response">{
+  "hint": "Click Send to inspect live JSON response"
+}</pre>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-card-header">
+            <h2>FEATURED SERVICES</h2>
+            <span class="muted-tag">click to inspect</span>
+          </div>
+          <div id="project-buttons" class="project-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./src/terminal.js"></script>
+</body>
+</html>
