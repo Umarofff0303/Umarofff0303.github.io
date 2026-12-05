@@ -291,6 +291,18 @@ body {
   gap: 10px;
 }
 
+.artwork-card {
+  padding: 6px;
+  overflow: hidden;
+}
+
+.hud-artwork {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
 .hud-card-header {
   display: flex;
   align-items: center;
