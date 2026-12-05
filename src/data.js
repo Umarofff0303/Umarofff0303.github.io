@@ -1,7 +1,7 @@
 export const PROFILE = {
   username: "Umarofff0303",
   name: "Umarov",
-  role: "Backend & Full-Stack Engineer",
+  role: "Backend & Odoo Dev | AI Agents & LLMs | Aspiring ML/AI Engineer",
   company: "PDP UNIVERSITY",
   location: "Uzbekistan",
   website: "https://13.239.85.220.nip.io/",
@@ -89,7 +89,7 @@ export const PROJECTS = [
 ];
 
 export const STACK_GROUPS = {
-  backend: ["Node.js", "TypeScript", "Express", "Next.js 15", "Prisma ORM", "Zod", "Auth.js"],
-  data_and_ops: ["PostgreSQL", "MongoDB / Mongoose", "Redis", "Meilisearch", "SQLite", "Docker", "S3"],
-  bots_and_clients: ["Grammy", "Telegraf", "Telegram Mini Apps", "React 19", "Flutter / Dart", "Tailwind CSS"],
+  backend_and_erp: ["Node.js", "TypeScript", "Python / Odoo ERP", "Express", "Next.js 15", "Prisma ORM", "Zod"],
+  ai_and_data: ["LLM Integrations (Gemini)", "AI Agents & Workflows", "PostgreSQL", "MongoDB", "Redis", "Meilisearch", "Docker"],
+  bots_and_clients: ["Grammy", "Telegraf", "Telegram Mini Apps", "React 19", "Flutter / Dart (basics)"],
 };

@@ -213,7 +213,7 @@ async function executeCommand(raw) {
         `Company    : ${escapeHtml(PROFILE.company)} · ${escapeHtml(PROFILE.location)}`,
         `Live App   : <a class="inline-link" href="${PROFILE.website}" target="_blank" rel="noopener">${PROFILE.website}</a>`,
         `GitHub     : <a class="inline-link" href="${PROFILE.github}" target="_blank" rel="noopener">${PROFILE.github}</a>`,
-        `Focus      : Scalable APIs, PostgreSQL/Redis/Meilisearch, Telegram Bots/TMA, Flutter`,
+        `Focus      : Backend APIs, Odoo ERP, AI Agents/LLMs, Flutter (basics) · Future ML/AI Engineer`,
       ].join("\n")
     );
     return;
@@ -269,9 +269,9 @@ async function executeCommand(raw) {
     appendBlock(
       [
         `<span class="log-accent">CORE ENGINEERING STACK</span>`,
-        `  Backend      : ${STACK_GROUPS.backend.join(" · ")}`,
-        `  Data &amp; Ops   : ${STACK_GROUPS.data_and_ops.join(" · ")}`,
-        `  Bots/Clients : ${STACK_GROUPS.bots_and_clients.join(" · ")}`,
+        `  Backend &amp; ERP : ${STACK_GROUPS.backend_and_erp.join(" · ")}`,
+        `  AI &amp; Data     : ${STACK_GROUPS.ai_and_data.join(" · ")}`,
+        `  Bots/Clients  : ${STACK_GROUPS.bots_and_clients.join(" · ")}`,
       ].join("\n")
     );
     return;
