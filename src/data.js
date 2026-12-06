@@ -65,26 +65,58 @@ export const PROJECTS = [
   {
     slug: "City--Fix-",
     name: "City-Fix",
-    tagline: "Civic infrastructure hazard reporting platform",
-    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "Express", "Gemini"],
+    tagline: "AI civic hazard reporting with Groq Vision & Firebase",
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "Groq Vision AI"],
     highlights: [
-      "Camera & geolocation capture for reporting road/lighting/waste issues",
-      "Firebase + Express backend with Gemini AI assistance",
+      "Client-side image compression + Groq Llama 4 Scout Vision JSON classification",
+      "Real-time Firestore report feed, Google Auth, and geolocation capture",
     ],
     repo: "https://github.com/Umarofff0303/City--Fix-",
     arch: [
-      "[Camera + GPS UI] ──▶ [React 19 + Express] ──▶ [Firebase Firestore]",
-      "                                          └──▶ [Gemini AI Triage]",
+      "[Camera + GPS UI] ──▶ [Groq Vision (Llama 4 Scout)] ──▶ [Firebase Firestore]",
     ].join("\n"),
   },
   {
+    slug: "Memory",
+    name: "Memory Vocab",
+    tagline: "Offline Flutter vocabulary & speech app with Gemini Live",
+    stack: ["Flutter", "Dart", "SQLite (sqflite)", "flutter_tts", "record", "Gemini Live"],
+    highlights: [
+      "Offline vocabulary, texts, TTS pronunciation, and voice recording",
+      "Gemini & Gemini Live AI practice tabs + interactive word mini-games",
+    ],
+    repo: "https://github.com/Umarofff0303/Memory",
+    arch: "[Flutter App] ──▶ [SQLite + Secure Key Storage] ──▶ [Gemini Live / TTS]",
+  },
+  {
     slug: "Medbrain",
-    name: "Medbrain",
-    tagline: "Medical tests & quiz web platform",
-    stack: ["JavaScript", "Node.js", "CSS", "HTML"],
-    highlights: ["Separate backend & frontend modules for medical assessment testing"],
+    name: "MedBrain",
+    tagline: "Medical tests & exam preparation platform (React + Express + Supabase)",
+    stack: ["React", "Vite", "Node.js", "Express", "Supabase (PostgreSQL)"],
+    highlights: [
+      "Student timed quiz flow with auto-submit & per-question score analysis",
+      "Admin CRUD for faculties, directions, topics, test publishing & analytics",
+    ],
     repo: "https://github.com/Umarofff0303/Medbrain",
-    arch: "[Frontend Quiz UI] ──▶ [Medbrain Backend API]",
+    arch: "[React Vite Client] ──▶ [Express REST API] ──▶ [Supabase PostgreSQL]",
+  },
+];
+
+export const AI_INTEGRATIONS = [
+  {
+    project: "avto-poisk",
+    provider: "Google Gemini 2.5 Flash (@google/generative-ai)",
+    useCase: "Batched 50-row Excel/CSV auto-parts normalization with local pre-filter & regex fallback",
+  },
+  {
+    project: "City--Fix-",
+    provider: "Groq Vision (meta-llama/llama-4-scout-17b-16e-instruct)",
+    useCase: "Automatic civic issue image classification (pothole | trash | light | other)",
+  },
+  {
+    project: "Memory & Memory2",
+    provider: "Google Gemini & Gemini Live",
+    useCase: "On-demand study chat tutor, voice practice, and memory-sentence generation",
   },
 ];
 

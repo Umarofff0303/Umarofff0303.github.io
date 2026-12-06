@@ -35,11 +35,14 @@
         <div class="quick-chips" aria-label="Quick commands">
           <button type="button" class="chip" data-cmd="help">help</button>
           <button type="button" class="chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="chip" data-cmd="cv">cv</button>
+          <button type="button" class="chip" data-cmd="ai">ai</button>
           <button type="button" class="chip" data-cmd="projects">projects</button>
           <button type="button" class="chip" data-cmd="inspect avto-poisk">inspect avto-poisk</button>
           <button type="button" class="chip" data-cmd="arch avto-poisk">arch avto-poisk</button>
           <button type="button" class="chip" data-cmd="stack">stack</button>
           <button type="button" class="chip" data-cmd="curl /api/health">curl /api/health</button>
+          <button type="button" class="chip" data-cmd="contact">contact</button>
           <button type="button" class="chip accent-chip" data-cmd="snake">play snake</button>
           <button type="button" class="chip" data-cmd="clear">clear</button>
         </div>
@@ -118,6 +121,8 @@
           <div class="api-bar">
             <select id="api-endpoint" aria-label="Select API endpoint">
               <option value="/api/profile">GET /api/profile</option>
+              <option value="/api/cv">GET /api/cv</option>
+              <option value="/api/ai">GET /api/ai</option>
               <option value="/api/projects">GET /api/projects</option>
               <option value="/api/stack">GET /api/stack</option>
               <option value="/api/health">GET /api/health</option>

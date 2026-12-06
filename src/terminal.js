@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS, STACK_GROUPS } from "./data.js";
+import { AI_INTEGRATIONS, PROFILE, PROJECTS, STACK_GROUPS } from "./data.js";
 import { SnakeGame } from "./snake.js";
 
 const outputEl = document.getElementById("terminal-output");
@@ -30,11 +30,14 @@ let liveGitHubRepos = null;
 const COMMAND_LIST = [
   "help",
   "whoami",
+  "cv",
+  "ai",
   "projects",
   "inspect",
   "arch",
   "stack",
   "curl",
+  "contact",
   "snake",
   "theme",
   "guestbook",
@@ -121,6 +124,18 @@ function buildApiPayload(endpoint) {
       },
     };
   }
+  if (endpoint === "/api/cv") {
+    return {
+      status: 200,
+      candidate: PROFILE.name,
+      education: "PDP University (Uzbekistan)",
+      tracks: ["Backend Engineering", "Odoo ERP", "LLM / AI Agents", "Flutter (basics)", "Aspiring ML/AI"],
+      shippedProjects: PROJECTS.map((p) => p.slug),
+    };
+  }
+  if (endpoint === "/api/ai") {
+    return { status: 200, integrations: AI_INTEGRATIONS };
+  }
   if (endpoint === "/api/projects") {
     return {
       status: 200,
@@ -190,16 +205,63 @@ async function executeCommand(raw) {
     appendBlock(
       [
         `<span class="log-accent">AVAILABLE COMMANDS</span>`,
-        `  whoami               Developer profile &amp; contact overview`,
+        `  whoami               Developer profile &amp; overview`,
+        `  cv                   Structured engineering resume summary`,
+        `  ai                   LLM, Vision AI &amp; AI Agent integrations across repos`,
         `  projects             List featured GitHub repositories`,
-        `  inspect &lt;slug&gt;       Deep-dive into avto-poisk | turon | Memory2 | City--Fix- | Medbrain`,
+        `  inspect &lt;slug&gt;       Deep-dive into avto-poisk | turon | Memory2 | City--Fix- | Memory | Medbrain`,
         `  arch &lt;slug&gt;          Render system architecture diagram`,
-        `  stack                Backend, database, DevOps &amp; client tech matrix`,
-        `  curl &lt;endpoint&gt;      Query /api/profile, /api/projects, /api/stack, /api/health`,
+        `  stack                Backend, Odoo, AI &amp; client tech matrix`,
+        `  curl &lt;endpoint&gt;      Query /api/profile, /api/cv, /api/ai, /api/projects, /api/stack, /api/health`,
+        `  contact              Links to GitHub, live deployment &amp; guestbook`,
         `  snake                Launch interactive Snake mini-game`,
         `  theme &lt;name&gt;         Switch theme: cyber | matrix | amber | light`,
         `  guestbook            Open GitHub Issue-Ops guestbook link`,
         `  clear                Clear terminal output`,
+      ].join("\n")
+    );
+    return;
+  }
+
+  if (cmd === "cv") {
+    appendBlock(
+      [
+        `<span class="log-accent">CURRICULUM VITAE // UMAROV (@Umarofff0303)</span>`,
+        `Education  : PDP University — Software Engineering (Uzbekistan)`,
+        `Target     : Backend Engineer · Odoo Developer · Aspiring ML &amp; AI Engineer`,
+        `Core Stack : TypeScript, Node.js, Next.js 15, Python / Odoo ERP, PostgreSQL, MongoDB, Redis, Docker`,
+        `AI / Agents: Gemini 2.5 Flash, Groq Vision (Llama 4 Scout), Gemini Live, Tool/Agent Workflows`,
+        `Mobile/Bots: Grammy &amp; Telegraf Telegram Bots/TMA, Flutter / Dart (basics)`,
+        `Highlights :`,
+        `  • Built AvtoPoisk hybrid marketplace (Web + Telegram Mini App + Admin + Meilisearch + CBU FX)`,
+        `  • Built Turon full-stack Telegram food ordering API, bot &amp; Mini App`,
+        `  • Built offline-first Flutter apps (Memory, Memory2) with SQLite &amp; Gemini AI`,
+        `  • Built City-Fix civic AI reporter with Groq Vision &amp; MedBrain with Express + Supabase`,
+      ].join("\n")
+    );
+    return;
+  }
+
+  if (cmd === "ai") {
+    const lines = [`<span class="log-accent">LLM, VISION AI &amp; AGENT INTEGRATIONS</span>`];
+    AI_INTEGRATIONS.forEach((item) => {
+      lines.push(`  • <span class="log-accent">${escapeHtml(item.project)}</span> — ${escapeHtml(item.provider)}`);
+      lines.push(`    ${escapeHtml(item.useCase)}`);
+    });
+    lines.push(`<span class="log-muted">Next track: Odoo AI bridges, FastAPI agent services &amp; PyTorch/scikit-learn ML repos.</span>`);
+    appendBlock(lines.join("\n"));
+    return;
+  }
+
+  if (cmd === "contact") {
+    const guestUrl = "https://github.com/Umarofff0303/Umarofff0303/issues/new?template=guestbook.yml";
+    appendBlock(
+      [
+        `<span class="log-accent">CONTACT &amp; ENDPOINTS</span>`,
+        `  GitHub    : <a class="inline-link" href="${PROFILE.github}" target="_blank" rel="noopener">${PROFILE.github}</a>`,
+        `  Web Shell : <a class="inline-link" href="https://umarofff0303.github.io" target="_blank" rel="noopener">https://umarofff0303.github.io</a>`,
+        `  Live App  : <a class="inline-link" href="${PROFILE.website}" target="_blank" rel="noopener">${PROFILE.website}</a>`,
+        `  Guestbook : <a class="inline-link" href="${guestUrl}" target="_blank" rel="noopener">Leave a 1-click Issue-Ops ping</a>`,
       ].join("\n")
     );
     return;
